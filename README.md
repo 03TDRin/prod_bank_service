@@ -10,7 +10,6 @@
 | `Bank service.docx` | Đề bài |
 | `HUONG-DAN-CHAY.docx` | Hướng dẫn cài đặt và chạy |
 | `KIEN-THUC-CAN-HOC.docx` | Kiến thức dùng trong dự án |
-| `CAU-HOI-BAO-VE.docx` | Câu hỏi thường gặp khi bảo vệ |
 
 ## Chạy nhanh
 
