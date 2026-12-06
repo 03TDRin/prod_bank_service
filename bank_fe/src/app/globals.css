@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #eef2f0;
+  --surface: #ffffff;
+  --sunken: #f5f8f6;
+  --ink: #10231f;
+  --muted: #56675f;
+  --line: #d3ddd8;
+  --jade: #0a6b57;
+  --jade-strong: #07493c;
+  --jade-soft: #dcefe8;
+  --money-in: #0f7b45;
+  --money-out: #b3261e;
+  --warn: #9a5b00;
+  --warn-soft: #fbf0dc;
+  --danger-soft: #fbe5e3;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0c1513;
+    --surface: #13201d;
+    --sunken: #0f1a18;
+    --ink: #e2ebe7;
+    --muted: #9bb0a8;
+    --line: #26372f;
+    --jade: #3fb89a;
+    --jade-strong: #6fd0b6;
+    --jade-soft: #173a31;
+    --money-in: #52c78e;
+    --money-out: #f08a80;
+    --warn: #e9b45c;
+    --warn-soft: #3a2c12;
+    --danger-soft: #3d1c19;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #0c1513;
+  --surface: #13201d;
+  --sunken: #0f1a18;
+  --ink: #e2ebe7;
+  --muted: #9bb0a8;
+  --line: #26372f;
+  --jade: #3fb89a;
+  --jade-strong: #6fd0b6;
+  --jade-soft: #173a31;
+  --money-in: #52c78e;
+  --money-out: #f08a80;
+  --warn: #e9b45c;
+  --warn-soft: #3a2c12;
+  --danger-soft: #3d1c19;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-jade: var(--jade);
+  --color-jade-strong: var(--jade-strong);
+  --color-jade-soft: var(--jade-soft);
+  --color-in: var(--money-in);
+  --color-out: var(--money-out);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-be-vietnam), system-ui, sans-serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-surface;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-jade text-white hover:bg-jade-strong dark:text-paper;
+}
+@utility btn-quiet {
+  @apply btn border border-line bg-surface text-ink hover:bg-sunken;
+}
+@utility btn-danger {
+  @apply btn bg-out text-white hover:opacity-90 dark:text-paper;
+}
+@utility btn-link {
+  @apply text-sm font-semibold text-jade underline-offset-4 hover:underline;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-jade focus:ring-2 focus:ring-jade/20 aria-invalid:border-out;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+
+.data-table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.875rem;
+}
+.data-table th {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.data-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.75rem 1rem;
+  vertical-align: top;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 2px;
+}
+
+.guilloche {
+  background-color: #0a5a4a;
+  background-image:
+    repeating-radial-gradient(circle at 110% -20%, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 15px),
+    repeating-radial-gradient(circle at -10% 130%, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 23px),
+    linear-gradient(135deg, #0b6b57, #06392f);
+  color: #f1faf6;
+}
+
+dialog::backdrop {
+  background: rgb(8 20 17 / 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
