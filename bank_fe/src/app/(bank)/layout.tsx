@@ -8,6 +8,7 @@ const nav = [
   { href: "/payments", label: "Thanh toán định kỳ" },
   { href: "/alerts", label: "Thông báo" },
   { href: "/profile", label: "Hồ sơ" },
+  { href: "/support", label: "Hỗ trợ AI" },
 ];
 
 export default function CustomerLayout({ children }: { children: React.ReactNode }) {
