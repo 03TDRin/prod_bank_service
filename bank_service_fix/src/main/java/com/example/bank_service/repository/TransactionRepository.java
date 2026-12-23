@@ -27,6 +27,33 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
                               @Param("type") TransactionType type,
                               @Param("from") LocalDateTime from);
 
+    @Query("SELECT t FROM Transaction t JOIN t.account a " +
+            "WHERE a.customer.id = :customerId " +
+            "AND (:accountNumber IS NULL OR a.accountNumber = :accountNumber) " +
+            "AND (:counterpart IS NULL OR t.receiverNumber = :counterpart) " +
+            "AND (:type IS NULL OR t.type = :type) " +
+            "AND (:minAmount IS NULL OR t.amount >= :minAmount) " +
+            "AND (:maxAmount IS NULL OR t.amount <= :maxAmount) " +
+            "AND (:fromDate IS NULL OR t.transactionDate >= :fromDate) " +
+            "AND (:beforeDate IS NULL OR t.transactionDate < :beforeDate)")
+    Page<Transaction> findOfCustomer(@Param("customerId") Long customerId,
+                                     @Param("accountNumber") String accountNumber,
+                                     @Param("counterpart") String counterpart,
+                                     @Param("type") TransactionType type,
+                                     @Param("minAmount") BigDecimal minAmount,
+                                     @Param("maxAmount") BigDecimal maxAmount,
+                                     @Param("fromDate") LocalDateTime fromDate,
+                                     @Param("beforeDate") LocalDateTime beforeDate,
+                                     Pageable pageable);
+
+    @Query("SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t JOIN t.account a " +
+            "WHERE a.customer.id = :customerId AND t.type = :type " +
+            "AND t.transactionDate >= :fromDate AND t.transactionDate < :beforeDate")
+    BigDecimal sumOfCustomer(@Param("customerId") Long customerId,
+                             @Param("type") TransactionType type,
+                             @Param("fromDate") LocalDateTime fromDate,
+                             @Param("beforeDate") LocalDateTime beforeDate);
+
     @Query(value = "SELECT t FROM Transaction t JOIN t.account a JOIN a.customer c " +
             "WHERE (:customerId IS NULL OR c.id = :customerId) " +
             "AND (:accountNumber IS NULL OR a.accountNumber = :accountNumber) " +
@@ -36,13 +63,13 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
             "AND (:fromDate IS NULL OR t.transactionDate >= :fromDate) " +
             "AND (:toDate IS NULL OR t.transactionDate <= :toDate)",
             countQuery = "SELECT COUNT(t) FROM Transaction t JOIN t.account a JOIN a.customer c " +
-            "WHERE (:customerId IS NULL OR c.id = :customerId) " +
-            "AND (:accountNumber IS NULL OR a.accountNumber = :accountNumber) " +
-            "AND (:type IS NULL OR t.type = :type) " +
-            "AND (:minAmount IS NULL OR t.amount >= :minAmount) " +
-            "AND (:maxAmount IS NULL OR t.amount <= :maxAmount) " +
-            "AND (:fromDate IS NULL OR t.transactionDate >= :fromDate) " +
-            "AND (:toDate IS NULL OR t.transactionDate <= :toDate)")
+                    "WHERE (:customerId IS NULL OR c.id = :customerId) " +
+                    "AND (:accountNumber IS NULL OR a.accountNumber = :accountNumber) " +
+                    "AND (:type IS NULL OR t.type = :type) " +
+                    "AND (:minAmount IS NULL OR t.amount >= :minAmount) " +
+                    "AND (:maxAmount IS NULL OR t.amount <= :maxAmount) " +
+                    "AND (:fromDate IS NULL OR t.transactionDate >= :fromDate) " +
+                    "AND (:toDate IS NULL OR t.transactionDate <= :toDate)")
     Page<Transaction> search(@Param("customerId") Long customerId,
                              @Param("accountNumber") String accountNumber,
                              @Param("type") TransactionType type,

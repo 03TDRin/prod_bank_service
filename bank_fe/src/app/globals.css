@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -88,24 +89,31 @@ body {
 @utility card {
   @apply rounded-xl border border-line bg-surface;
 }
+
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
 }
+
 @utility btn-primary {
   @apply btn bg-jade text-white hover:bg-jade-strong dark:text-paper;
 }
+
 @utility btn-quiet {
   @apply btn border border-line bg-surface text-ink hover:bg-sunken;
 }
+
 @utility btn-danger {
   @apply btn bg-out text-white hover:opacity-90 dark:text-paper;
 }
+
 @utility btn-link {
   @apply text-sm font-semibold text-jade underline-offset-4 hover:underline;
 }
+
 @utility input {
   @apply w-full rounded-lg border border-line bg-surface px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted/70 focus:border-jade focus:ring-2 focus:ring-jade/20 aria-invalid:border-out;
 }
+
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink;
 }
@@ -115,6 +123,7 @@ body {
   text-align: left;
   font-size: 0.875rem;
 }
+
 .data-table th {
   border-bottom: 1px solid var(--line);
   padding: 0.75rem 1rem;
@@ -122,11 +131,13 @@ body {
   font-weight: 600;
   color: var(--muted);
 }
+
 .data-table td {
   border-bottom: 1px solid var(--line);
   padding: 0.75rem 1rem;
   vertical-align: top;
 }
+
 .data-table tbody tr:last-child td {
   border-bottom: 0;
 }
@@ -139,9 +150,9 @@ body {
 .guilloche {
   background-color: #0a5a4a;
   background-image:
-    repeating-radial-gradient(circle at 110% -20%, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 15px),
-    repeating-radial-gradient(circle at -10% 130%, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 23px),
-    linear-gradient(135deg, #0b6b57, #06392f);
+          repeating-radial-gradient(circle at 110% -20%, transparent 0 14px, rgba(255, 255, 255, 0.07) 14px 15px),
+          repeating-radial-gradient(circle at -10% 130%, transparent 0 22px, rgba(255, 255, 255, 0.05) 22px 23px),
+          linear-gradient(135deg, #0b6b57, #06392f);
   color: #f1faf6;
 }
 
@@ -153,5 +164,148 @@ dialog::backdrop {
   * {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+
+/* Hiệu ứng trang trí thẻ ngân hàng */
+
+.card-effect-float {
+  animation: card-float 3s ease-in-out infinite;
+}
+
+.card-effect-glow {
+  animation: card-glow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes card-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes card-glow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.12);
+  }
+}
+
+.card-shimmer {
+  background: linear-gradient(
+          110deg,
+          transparent 20%,
+          rgba(255, 255, 255, 0.25) 45%,
+          transparent 70%
+  );
+  transform: translateX(-100%);
+  animation: card-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes card-shimmer {
+  0%, 20% {
+    transform: translateX(-100%);
+  }
+  80%, 100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-card-float {
+  animation: card-float 3s ease-in-out infinite;
+}
+
+.animate-card-sparkle {
+  animation: card-sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes card-sparkle {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.85) rotate(-10deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(10deg);
+  }
+}
+
+.card-sparkle-dot {
+  color: white;
+  font-size: 18px;
+  opacity: 0.8;
+  animation: card-sparkle 1.8s ease-in-out infinite;
+}
+
+.card-sparkle-dot.delay-2 {
+  animation-delay: 0.8s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-effect-float,
+  .card-effect-glow,
+  .card-shimmer,
+  .animate-card-float,
+  .animate-card-sparkle,
+  .card-sparkle-dot {
+    animation: none !important;
+  }
+}
+
+.card-sparkle-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card-sparkle-star {
+  position: absolute;
+  display: block;
+  line-height: 1;
+  color: #fff;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.3) rotate(-25deg);
+  text-shadow:
+          0 0 4px #fff,
+          0 0 9px rgba(255, 255, 255, 0.95),
+          0 0 16px rgba(255, 220, 245, 0.8);
+  animation-name: card-star-random-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes card-star-random-twinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(-25deg);
+  }
+
+  12% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.2) rotate(0deg);
+  }
+
+  22% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.65) rotate(20deg);
+  }
+
+  35% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(35deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-sparkle-star {
+    animation: none;
+    opacity: 0.6;
   }
 }

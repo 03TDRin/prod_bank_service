@@ -45,7 +45,7 @@ export default function DashboardPage() {
           <Empty title="Bạn chưa có tài khoản thanh toán">Liên hệ ngân hàng để được mở tài khoản.</Empty>
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
           {accounts.map((a) => (
             <AccountCard
               key={a.accountNumber}

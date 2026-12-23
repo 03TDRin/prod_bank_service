@@ -55,7 +55,7 @@ export async function api<T>(path: string, { method = "GET", body, query }: Opti
       isFieldMap ? (payload.data as Record<string, string>) : {},
     );
   }
-  return payload.data as T;
+  return (payload.data !== undefined ? payload.data : payload) as T;
 }
 
 function stripEmpty(body: unknown): unknown {

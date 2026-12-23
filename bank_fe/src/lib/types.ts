@@ -120,3 +120,48 @@ export type Report = {
   endAt: string;
   timestamp: string;
 };
+
+
+export type PiggyBankStatus = "ACTIVE" | "COMPLETED" | "CLOSED";
+
+export type PiggyBankTransactionType = "DEPOSIT" | "WITHDRAW";
+
+export type PiggyBank = {
+  id: number;
+  name: string;
+  description: string | null;
+  targetAmount: number;
+  currentAmount: number;
+  priority: number;
+  deadline: string;
+  status: PiggyBankStatus;
+  accountNumber: string;
+  progressPercentage: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type PiggyBankTransaction = {
+  id: number;
+  piggyBankId: number;
+  piggyBankName: string;
+  transactionType: PiggyBankTransactionType;
+  amount: number;
+  balanceAfter: number;
+  description: string | null;
+  createdAt: string;
+};
+
+export type PiggyBankCreateRequest = {
+  name: string;
+  description?: string;
+  targetAmount: number;
+  priority: number;
+  deadline: string;
+  accountNumber: string;
+};
+
+export type PiggyBankMoneyRequest = {
+  amount: number;
+  description?: string;
+};
